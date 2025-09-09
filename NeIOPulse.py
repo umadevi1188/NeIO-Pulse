@@ -1,0 +1,43 @@
+
+import requests
+import json
+
+# Headers
+headers = {
+    'Content-Type': 'application/json',
+    'Organization': 'codvo',
+    'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI1bHYyNl9zSnZfakNmMFIyMjZYdkVXZ3dvTmhRT3A1TWF3Ri1ENWNOZW8wIn0.eyJleHAiOjE3NTI2ODE4OTcsImlhdCI6MTc1MjY2MDI5NywiYXV0aF90aW1lIjoxNzUyNjU4NTY0LCJqdGkiOiJvbnJ0YWM6ZGQxNTdjMTktMDkxYy00NDk0LThjOTctZGU0MmFjNjJlZWI4IiwiaXNzIjoiaHR0cHM6Ly9xYS1hdXRoLm5laW8uYWkvYXV0aC9yZWFsbXMvbmVpb19xYV9yZWFsbSIsImF1ZCI6WyJhZG1pbi1jbGkiLCJicm9rZXIiLCJhY2NvdW50Il0sInN1YiI6ImZmZDQwNmU4LTA4ZjUtNDEwYy1iYWRhLWY0OWY2NDA2ZTY2MCIsInR5cCI6IkJlYXJlciIsImF6cCI6InFhX2NsaWVudCIsInNpZCI6ImQyNGJmZDhmLTYzM2QtNDE3OC1hYzc4LWMzOWE2ZjUzOThjNCIsImFjciI6IjAiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cHM6Ly8qLmNvbm5lY3QuYXZldmEuY29tIiwiaHR0cHM6Ly9kZXYtYWRtaW4ubmVpby5haSIsImh0dHBzOi8vcWEubmVpby5haSIsImh0dHA6Ly9sb2NhbGhvc3Q6NTAwMCIsImh0dHBzOi8vemVhbGVydC1hcGkud2VzdHVzMi5jbG91ZGFwcC5henVyZS5jb20vIiwiaHR0cDovL2xvY2FsaG9zdDozMDAxIiwiaHR0cDovL2xvY2FsaG9zdDo4MDAwIiwiaHR0cHM6Ly9kZXYtYXBpLm5laW8uYWkiLCJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJodHRwOi8vbG9jYWxob3N0OjkwMDAiLCJodHRwOi8vbG9jYWxob3N0OjgwODEiLCJodHRwczovL3FhLWludGVsbGlhcHAubmVpby5haSIsImh0dHBzOi8vZGV2Lm5laW8uYWkiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1uZWlvX2Rldl9yZWFsbSIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWRtaW4tY2xpIjp7InJvbGVzIjpbImFkbWluIiwidXNlciJdfSwiYnJva2VyIjp7InJvbGVzIjpbInJlYWQtdG9rZW4iXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIGVtYWlsIHByb2ZpbGUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZG9tYWluX2tleSI6Ins0NGQxNzk5OS00NWZjLTRmNTQtYTUyYS01MWIyYzgwM2QxYjA9Y29kdm8uYWl9IiwidXNlcl9pZCI6ImZmZDQwNmU4LTA4ZjUtNDEwYy1iYWRhLWY0OWY2NDA2ZTY2MCIsIm9yZ2FuaXphdGlvbiI6eyI0NGQxNzk5OS00NWZjLTRmNTQtYTUyYS01MWIyYzgwM2QxYjAiOnsicm9sZXMiOltdLCJuYW1lIjoiY29kdm8ifX0sIm5hbWUiOiJVbWFkZXZpIE1hbmkiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJ1bWFkZXZpLm1hbmlAY29kdm8uYWkiLCJnaXZlbl9uYW1lIjoiVW1hZGV2aSIsImZhbWlseV9uYW1lIjoiTWFuaSIsImVtYWlsIjoidW1hZGV2aS5tYW5pQGNvZHZvLmFpIn0.fdUnB6AWjtmPECa-CT_uWxWx8nDS2OzMoWUAXt7PIphWi6FLlJhgc9SRxi-ndLPTTdFL9hNYzjk4v9fZh-xOad1uA8zzTl-v04t6ymEpgGKCTrFNNib_lAQ8T538fVYBK1VahNvMVeg22BnywqJahMVDdNDxD37rpc67JObb2adxbvE_RN_zgiyHDsSz0ZOCn3xdADinT-5K_ceike51f3ZEbfou-nrC7IIvH0_IT37aMxsAQ-5tpPvH6Fb1j2xKlkRXtTwLvtrBSIKIUoJHLKZY1sM_eSpGenvXZl4zZGMQIHtWTAttCn5vQ6c8HS81ANj51xrBflrK2dZeojtIkg'
+}
+
+# Body
+body = {
+    "asset_id": "Water_Pipeline_Pressure",
+    "severity": "MEDIUM",
+    "alert_message": ""
+}
+
+# URL
+url = 'https://qa.neio.ai/api/v3/zealert/alert/feed/'
+
+# Make POST request
+response = requests.post(url, headers=headers, json=body)
+
+# Print response
+print(response.status_code)
+print(response.json())
+
+# Assert status
+assert response.status_code == 200
+# getResponse = requests.get(url+'/'+str(response.json()[id]), header = head)
+# print(getResponse.json())
+
+# Assuming the POST response contains an 'id' field in its JSON response
+# alert_id = response.json().get("id")
+#
+# # Check if alert_id is valid
+# if alert_id:
+#     get_response = requests.get(f"{url}{alert_id}", headers=head)
+#     # print(get_response.status_code)
+#     print(get_response.json())
+# else:
+#     print("ID not found in the response.")
